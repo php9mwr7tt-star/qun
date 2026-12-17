@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>成人欢脱交友群（468）</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#ededed;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;overflow-x:hidden}
+.app{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:104px;position:relative;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:30;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-bottom:1px solid #f2f2f2}
+.nav .ico{font-size:19px;color:#333;line-height:1}
+.nav .tt{font-size:16px;font-weight:600;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker{margin:12px 14px 0;height:38px;border-radius:20px;background:#2e2e2e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;overflow:hidden;position:relative}
+.ticker span{position:absolute;opacity:0;transform:translateY(14px);transition:all .45s ease;white-space:nowrap}
+.ticker span.on{opacity:1;transform:translateY(0)}
+.cover{width:132px;margin:18px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.cover i{display:block;aspect-ratio:1;border-radius:5px;background:#f2f2f2 center/cover no-repeat}
+.title{text-align:center;font-size:23px;font-weight:600;margin:16px 24px 8px;letter-spacing:.5px}
+.sub{text-align:center;color:#9a9a9a;font-size:14px;margin-bottom:14px}
+.gap{height:9px;background:#f4f4f4}
+.sec{padding:20px 16px 6px}
+.sec h3{margin:0 0 16px;font-size:18px;font-weight:600}
+.members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px}
+.m{text-align:center;overflow:hidden;min-width:0}
+.m .av{width:100%;aspect-ratio:1;border-radius:10px;background:#f2f2f2 center/cover no-repeat}
+.m .nm{margin-top:7px;font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.notice{padding:20px 16px 30px}
+.notice h3{margin:0 0 14px;font-size:18px;font-weight:600}
+.notice p{margin:0;color:#666;font-size:14px;line-height:1.85;white-space:pre-wrap}
+.float{position:fixed;right:12px;bottom:132px;z-index:35}
+.fkf{width:54px;text-align:center;cursor:pointer}
+.fkf .ic{width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;font-size:24px}
+.fkf .lb{margin-top:-4px;background:#5b7cfa;color:#fff;font-size:10px;line-height:1.5;border-radius:0 0 7px 7px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #f0f0f0;padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.bar .in{max-width:480px;margin:0 auto}
+.bar a{display:block;background:#07c160;color:#fff;text-align:center;border-radius:26px;padding:14px 0;font-size:17px;font-weight:600;text-decoration:none}
+.bar a:active{background:#06ad56}
+.seats{text-align:center;font-size:12.5px;color:#ff5a1f;margin-bottom:7px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:14px;width:100%;max-width:330px;padding:20px 18px;text-align:center;max-height:90vh;overflow:auto}
+.mbox h4{margin:0 0 6px;font-size:16px}
+.mbox .amt{color:#fa5151;font-size:22px;font-weight:700;margin:2px 0 10px}
+.mbox .amt i{font-size:14px;font-style:normal;font-weight:400}
+.mbox .qr{width:216px;height:216px;display:block;margin:0 auto;border-radius:8px;object-fit:contain;background:#fff}
+.mbox .tip{color:#9a9a9a;font-size:12.5px;line-height:1.7;margin:10px 0 2px}
+.mbox .kf{color:#576b95;font-size:14px;margin:8px 0 0;word-break:break-all}
+.mbox button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:22px;font-size:15px;font-family:inherit}
+.mbox .c{background:#07c160;color:#fff}
+.mbox .x{background:#f2f2f2;color:#666;margin-top:8px}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;padding:11px 18px;border-radius:8px;font-size:14px;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+
+/* ===== 收银台（第二个页面） ===== */
+.payview{position:fixed;inset:0;z-index:70;background:#fff;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.payview.on{display:block}
+.pv{max-width:480px;margin:0 auto;padding:0 16px 30px;position:relative;background:#fff;min-height:100vh}
+.pv-close{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#f2f2f2;color:#888;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.pv-amt{display:flex;align-items:center;justify-content:center;gap:8px;padding:44px 0 16px}
+.pv-amt .lb{font-size:16px;color:#666}
+.pv-amt .num{font-size:32px;font-weight:700;color:#111;letter-spacing:-1px}
+.pv-amt .num i{font-style:normal;font-size:26px;color:#e60012}
+.pv-amt .cp{background:#e3f8ea;color:#12924a;font-size:13px;padding:6px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.pv-red{background:linear-gradient(90deg,#ffc9c9,#ffe6e6,#ffc9c9);border-top:2px solid #ff3b30;border-bottom:2px solid #ff3b30;color:#c00000;font-size:16px;font-weight:700;text-align:center;padding:8px 4px;letter-spacing:.5px}
+.pv-qrbox{padding:14px 6px 0;text-align:center}
+.pv-qrbox img{width:78%;max-width:290px;display:block;margin:0 auto}
+.pv-overtip{margin:2px auto 0;max-width:330px;background:linear-gradient(90deg,#ff6a3d,#e8231a,#ff8a3d);color:#fff;font-size:15px;font-weight:700;text-align:center;padding:7px 4px;border-radius:3px}
+.pv-gold{position:relative;margin:14px auto 0;max-width:330px;background:linear-gradient(180deg,#f9e7ae,#e8c861);border:1px solid #c9a53c;border-radius:4px;padding:12px 4px;text-align:center}
+.pv-gold::before{content:"";position:absolute;left:50%;top:-11px;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:11px solid #edcb6a}
+.pv-gold b{font-size:23px;font-weight:800;color:#5a3b00;letter-spacing:2px;text-shadow:0 1px 0 #fff5cf}
+.pv-hint{text-align:center;color:#999;font-size:13px;margin:8px 0 18px}
+.pv-green{background:#25a55a;color:#fff;font-size:14.5px;line-height:1.6;border-radius:8px;padding:11px 14px;margin-bottom:12px;text-align:left}
+.pv-note{text-align:center;color:#888;font-size:13px;margin:16px 0 14px}
+.pv-ask{display:block;width:100%;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:14px;font-size:15px;color:#333;font-family:inherit;cursor:pointer}
+
+/* ===== 第三个页面：扫码进群 ===== */
+.qunview{position:fixed;inset:0;z-index:75;background:#fff;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qunview.on{display:block}
+.qv{max-width:480px;margin:0 auto;padding:0 0 26px;position:relative;background:#fff;min-height:100vh}
+.qv-close{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#f2f2f2;color:#888;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+.qv-tip{background:#f7f7f7;text-align:center;font-size:16px;color:#111;font-weight:600;padding:14px 0}
+.qv-tip em{font-style:normal;background:#d6ebff;padding:1px 3px}
+.qv-card{margin:10px 0 0;background:#ececec;position:relative;padding:0 0 14px;text-align:center}
+.qv-thumb{height:96px;background:linear-gradient(135deg,#f3f3f3,#e2e2e2)}
+.qv-av{width:76px;height:76px;border-radius:50%;background:linear-gradient(160deg,#4fd3e6,#2fb6cf);margin:-38px auto 8px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 0 4px #ececec}
+.qv-av svg{width:44px;height:44px;fill:#fff}
+.qv-name{font-size:17px;font-weight:700;color:#111;display:flex;align-items:center;justify-content:center;gap:5px}
+.qv-seal{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#e64a3b;color:#fff;font-size:11px;font-weight:700}
+.qv-id{font-size:14px;color:#8a8a8a;margin-top:5px;cursor:pointer}
+.qv-qrwrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 8px 0;background:#fff}
+.qv-side{writing-mode:vertical-rl;color:#e8332a;font-size:21px;font-weight:800;line-height:1.25;letter-spacing:3px}
+.qv-qr{width:min(62vw,262px);display:block}
+.qv-dl{padding:16px 12px 0;text-align:center;line-height:1.75}
+.qv-dl .l1{color:#e8332a;font-size:16px;font-weight:800}
+.qv-dl .l2{color:#e8332a;font-size:14px;font-weight:700;margin-top:2px}
+.qv-dl .l3{color:#1a9c4c;font-size:14px;font-weight:700;margin-top:2px}
+.qv-end{padding:16px 12px 0;text-align:center}
+.qv-end span{background:#fbf03a;color:#111;font-size:20px;font-weight:800;padding:6px 10px;letter-spacing:1px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="nav">
+    <div class="ico">✕</div>
+    <div class="tt"><span>成人欢脱交友群（468）</span></div>
+    <div class="ico">⋯</div>
+  </div>
+
+  <div class="ticker" id="ticker">
+    <span class="on">本群已有 468 位成员</span>
+    <span>真人交友，24 小时有人在线</span>
+    <span>入群后请勿发布广告</span>
+  </div>
+
+  <div class="cover">
+    <i style="background-image:url(assets/v1.jpg)"></i>
+    <i style="background-image:url(assets/v2.jpg)"></i>
+    <i style="background-image:url(assets/v3.jpg)"></i>
+    <i style="background-image:url(assets/v4.jpg)"></i>
+    <i style="background-image:url(assets/v5.jpg)"></i>
+    <i style="background-image:url(assets/v6.jpg)"></i>
+    <i style="background-image:url(assets/v7.jpg)"></i>
+    <i style="background-image:url(assets/v8.jpg)"></i>
+    <i style="background-image:url(assets/v9.jpg)"></i>
+  </div>
+
+  <div class="title"><span>成人欢脱交友群（468）</span></div>
+  <div class="sub"><span>本地真人同城交友群</span></div>
+
+  <div class="gap"></div>
+
+  <div class="sec">
+    <h3>群成员</h3>
+    <div class="members">
+      <div class="m"><div class="av" style="background-image:url(assets/v1.jpg)"></div><div class="nm"><span>萱萱</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v2.jpg)"></div><div class="nm"><span>莫欺</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v3.jpg)"></div><div class="nm"><span>巷子</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v4.jpg)"></div><div class="nm"><span>旧年</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v5.jpg)"></div><div class="nm"><span>滑板人</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v6.jpg)"></div><div class="nm"><span>十三</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v7.jpg)"></div><div class="nm"><span>拜无忧</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v8.jpg)"></div><div class="nm"><span>阿May</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v9.jpg)"></div><div class="nm"><span>周長念</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v10.jpg)"></div><div class="nm"><span>yaya</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v11.jpg)"></div><div class="nm"><span>冯强</span></div></div>
+      <div class="m"><div class="av" style="background-image:url(assets/v12.jpg)"></div><div class="nm"><span>小鹿</span></div></div>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="notice">
+    <h3>群公告</h3>
+    <p>欢迎加入！群内每日更新，请勿发布广告，违规直接移出。</p>
+  </div>
+
+  <div class="bar">
+    <div class="in">
+      <div class="seats">本群仅剩32个名额</div>
+      <a href="javascript:;" onclick="openPay()">9.70元加入群聊</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 第二个页面：收银台 ===== -->
+<div class="payview" id="payView">
+  <div class="pv">
+    <div class="pv-close" onclick="closePay()">✕</div>
+
+    <div class="pv-amt">
+      <span class="lb">应付金额</span>
+      <span class="num"><i>¥</i>9.70</span>
+      <span class="cp" onclick="copyAmt()">复制金额</span>
+    </div>
+
+    <div class="pv-red"><span>一定要按照上方金额付款才能跳转进群</span></div>
+
+    <div class="pv-qrbox">
+      <img src="assets/pay_wx.jpg" alt="微信赞赏码">
+      <div class="pv-overtip"><span>扫码支付对应金额自动进哦🔥</span></div>
+    </div>
+
+    <div class="pv-gold"><b>长按扫码 只限今天</b></div>
+    <div class="pv-hint"><span>长按无法识别？试试更新微信</span></div>
+
+    <div class="pv-green"><span>QQ/浏览器：请截图后打开微信扫码支付</span></div>
+    <div class="pv-green"><span>微信内：直接长按上方赞赏码完成支付</span></div>
+
+    <div class="pv-note"><span>支付后请停留本页，系统会自动确认到账</span></div>
+
+    <button class="pv-ask" onclick="askHelp()">付款遇到问题？</button>
+  </div>
+</div>
+
+<!-- ===== 第三个页面：扫码进群 ===== -->
+<div class="qunview" id="qunView">
+  <div class="qv">
+    <div class="qv-close" onclick="closeQun()">✕</div>
+
+    <div class="qv-tip"><span>👇 请长按下方<em>二维码识别</em> 👇</span></div>
+
+    <div class="qv-card">
+      <div class="qv-thumb"></div>
+      <div class="qv-av">
+        <svg viewBox="0 0 24 24"><path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zm7.2 1.1a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM9 12.6c-3 0-5.4 1.6-5.4 3.6v1.2h10.8v-1.2c0-2-2.4-3.6-5.4-3.6zm7.2 1c-.5 0-1 .1-1.5.2.9.7 1.4 1.6 1.4 2.6v1.2h4.3v-1c0-1.7-2-3-4.2-3z"/></svg>
+      </div>
+      <div class="qv-name"><span class="qv-seal">秘</span><span>秘密后花园</span></div>
+      <div class="qv-id" onclick="copyText('199166709','群ID已复制：199166709')"><span>群ID: 199166709 ⧉</span></div>
+    </div>
+
+    <div class="qv-qrwrap">
+      <div class="qv-side"><span>三条只是私密聊天</span></div>
+      <img class="qv-qr" src="assets/qr_three.png" alt="三条群二维码">
+      <div class="qv-side"><span>进群解锁大胆玩法</span></div>
+    </div>
+
+    <div class="qv-dl">
+      <div class="l1"><span>安卓ios商店🔍【三条】下载</span></div>
+      <div class="l2"><span>可以微信扫此码下载三条</span></div>
+      <div class="l3"><span>扫描使用本机手机号登录群聊</span></div>
+    </div>
+
+    <div class="qv-end"><span>【三条】扫此码进群</span></div>
+  </div>
+</div>
+
+<!-- 客服弹层 -->
+<div class="modal" id="kfModal">
+  <div class="mbox">
+    <h4>联系客服</h4>
+    <p class="kf">客服微信：<strong id="kfId">kefu888</strong></p>
+    <button class="c" onclick="copyKf()">复制微信号</button>
+    <button class="x" onclick="closeModal('kfModal')">关闭</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function () {
+  var items = document.querySelectorAll('#ticker span');
+  if (items.length > 1) {
+    var i = 0;
+    setInterval(function () {
+      items[i].classList.remove('on');
+      i = (i + 1) % items.length;
+      items[i].classList.add('on');
+    }, 2600);
+  }
+})();
+function openPay() { var v = document.getElementById('payView'); v.classList.add('on'); v.scrollTop = 0; }
+function closePay() { document.getElementById('payView').classList.remove('on'); }
+function copyAmt() {
+  copyText('9.70', '金额已复制：9.70 元');
+}
+function copyKf() {
+  copyText(document.getElementById('kfId').innerText, '客服微信已复制：' + document.getElementById('kfId').innerText);
+}
+function askHelp() { var v = document.getElementById('qunView'); v.classList.add('on'); v.scrollTop = 0; }
+function closeQun() { document.getElementById('qunView').classList.remove('on'); }
+function copyText(t, msg) {
+  var i = document.createElement('textarea');
+  i.value = t; document.body.appendChild(i); i.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(i);
+  var el = document.getElementById('toast');
+  el.innerText = msg || ('已复制：' + t);
+  el.classList.add('on');
+  setTimeout(function () { el.classList.remove('on'); }, 1600);
+}
+function openKf() { document.getElementById('kfModal').classList.add('on'); }
+function closeModal(id) { document.getElementById(id).classList.remove('on'); }
+document.querySelectorAll('.modal').forEach(function (m) {
+  m.addEventListener('click', function (e) { if (e.target === m) m.classList.remove('on'); });
+});
+</script>
+</body>
+</html>
+
+
