@@ -59,21 +59,21 @@ body{background:#ededed;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
 .pv{max-width:480px;margin:0 auto;padding:0 16px 30px;position:relative;background:#fff;min-height:100vh}
 .pv-close{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#f2f2f2;color:#888;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
 .pv-amt{display:flex;align-items:center;justify-content:center;gap:8px;padding:44px 0 16px}
-.pv-amt .lb{font-size:16px;color:#666}
-.pv-amt .num{font-size:32px;font-weight:700;color:#111;letter-spacing:-1px}
-.pv-amt .num i{font-style:normal;font-size:26px;color:#e60012}
-.pv-amt .cp{background:#e3f8ea;color:#12924a;font-size:13px;padding:6px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
-.pv-red{background:linear-gradient(90deg,#ffc9c9,#ffe6e6,#ffc9c9);border-top:2px solid #ff3b30;border-bottom:2px solid #ff3b30;color:#c00000;font-size:16px;font-weight:700;text-align:center;padding:8px 4px;letter-spacing:.5px}
+.pv-amt .lb{font-size:15px;color:#666}
+.pv-amt .num{font-size:30px;font-weight:700;color:#111;letter-spacing:-1px}
+.pv-amt .num i{font-style:normal;font-size:24px;color:#e60012}
+.pv-amt .cp{background:#e3f8ea;color:#12924a;font-size:12px;padding:6px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.pv-red{background:linear-gradient(90deg,#ffc9c9,#ffe6e6,#ffc9c9);border-top:2px solid #ff3b30;border-bottom:2px solid #ff3b30;color:#c00000;font-size:15px;font-weight:700;text-align:center;padding:8px 4px;letter-spacing:.5px}
 .pv-qrbox{padding:14px 6px 0;text-align:center}
 .pv-qrbox img{width:78%;max-width:290px;display:block;margin:0 auto}
-.pv-overtip{margin:2px auto 0;max-width:330px;background:linear-gradient(90deg,#ff6a3d,#e8231a,#ff8a3d);color:#fff;font-size:15px;font-weight:700;text-align:center;padding:7px 4px;border-radius:3px}
+.pv-overtip{margin:2px auto 0;max-width:330px;background:linear-gradient(90deg,#ff6a3d,#e8231a,#ff8a3d);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:7px 4px;border-radius:3px}
 .pv-gold{position:relative;margin:14px auto 0;max-width:330px;background:linear-gradient(180deg,#f9e7ae,#e8c861);border:1px solid #c9a53c;border-radius:4px;padding:12px 4px;text-align:center}
 .pv-gold::before{content:"";position:absolute;left:50%;top:-11px;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:11px solid #edcb6a}
-.pv-gold b{font-size:23px;font-weight:800;color:#5a3b00;letter-spacing:2px;text-shadow:0 1px 0 #fff5cf}
-.pv-hint{text-align:center;color:#999;font-size:13px;margin:8px 0 18px}
-.pv-green{background:#25a55a;color:#fff;font-size:14.5px;line-height:1.6;border-radius:8px;padding:11px 14px;margin-bottom:12px;text-align:left}
-.pv-note{text-align:center;color:#888;font-size:13px;margin:16px 0 14px}
-.pv-ask{display:block;width:100%;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:14px;font-size:15px;color:#333;font-family:inherit;cursor:pointer}
+.pv-gold b{font-size:21px;font-weight:800;color:#5a3b00;letter-spacing:2px;text-shadow:0 1px 0 #fff5cf}
+.pv-hint{text-align:center;color:#999;font-size:12px;margin:8px 0 14px}
+.pv-green{background:#25a55a;color:#fff;font-size:13.5px;line-height:1.6;border-radius:8px;padding:11px 14px;margin-bottom:12px;text-align:left}
+.pv-note{text-align:center;color:#888;font-size:12px;margin:14px 0 12px}
+.pv-ask{display:block;width:100%;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:13px;font-size:14px;color:#333;font-family:inherit;cursor:pointer;margin-bottom:14px}
 
 /* ===== 第三个页面：扫码进群 ===== */
 .qunview{position:fixed;inset:0;z-index:75;background:#fff;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -186,12 +186,12 @@ body{background:#ededed;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
     <div class="pv-gold"><b>长按扫码 只限今天</b></div>
     <div class="pv-hint"><span>长按无法识别？试试更新微信</span></div>
 
+    <button class="pv-ask" onclick="askHelp()">付款遇到问题？</button>
+
     <div class="pv-green"><span>QQ/浏览器：请截图后打开微信扫码支付</span></div>
     <div class="pv-green"><span>微信内：直接长按上方赞赏码完成支付</span></div>
 
     <div class="pv-note"><span>支付后请停留本页，系统会自动确认到账</span></div>
-
-    <button class="pv-ask" onclick="askHelp()">付款遇到问题？</button>
   </div>
 </div>
 
