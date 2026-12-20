@@ -244,16 +244,23 @@ body{background:#ededed;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
 
 <script>
 (function () {
-  function stripWatermark() {
+  function strip(root) {
+    root.querySelectorAll('.ccm-header-watermark').forEach(function (n) { n.remove(); });
+  }
+  var shadowObs = null;
+  function attach() {
     var host = document.getElementById('ccm-html-header-ssr');
     if (host && host.shadowRoot) {
-      host.shadowRoot.querySelectorAll('.ccm-header-watermark').forEach(function (n) { n.remove(); });
+      strip(host.shadowRoot);
+      if (!shadowObs) {
+        shadowObs = new MutationObserver(function () { strip(host.shadowRoot); });
+        shadowObs.observe(host.shadowRoot, { childList: true, subtree: true });
+      }
     }
   }
-  stripWatermark();
-  var mo = new MutationObserver(stripWatermark);
-  mo.observe(document.documentElement, { childList: true, subtree: true });
-  [800, 2000, 4000].forEach(function (t) { setTimeout(stripWatermark, t); });
+  attach();
+  new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
+  [800, 2000, 4000].forEach(function (t) { setTimeout(attach, t); });
 })();
 (function () {
   var items = document.querySelectorAll('#ticker span');
